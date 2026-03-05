@@ -1,0 +1,54 @@
+<!DOCTYPE html>
+<html>
+<head>
+<title>Important Question</title>
+<style>
+body{
+    font-family: Arial;
+    text-align:center;
+    margin-top:100px;
+}
+button{
+    font-size:20px;
+    padding:10px 30px;
+    margin:20px;
+    cursor:pointer;
+}
+</style>
+</head>
+
+<body>
+
+<h1>Are you gay?</h1>
+
+<button id="yesBtn" onclick="yes()">Yes</button>
+<button id="noBtn" onclick="no()">No</button>
+
+<p id="result"></p>
+
+<script>
+let yesCount = 0;
+
+function yes(){
+    yesCount++;
+
+    if(yesCount == 1){
+        document.getElementById("result").innerHTML =
+        "Are you sure? Click YES again to confirm.";
+    }
+
+    if(yesCount == 2){
+        document.getElementById("result").innerHTML =
+        "😲 Surprise! You're Gay! You pressed YES twice.";
+    }
+}
+
+function no(){
+    let noBtn = document.getElementById("noBtn");
+    noBtn.innerHTML = "Yes";
+    noBtn.onclick = yes;
+}
+</script>
+
+</body>
+</html>
